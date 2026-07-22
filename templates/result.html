@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ResumeIQ AI Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+
+<header>
+
+<div class="logo">
+ResumeIQ <span>AI</span>
+</div>
+
+<nav>
+<a href="/">New Analysis</a>
+</nav>
+
+</header>
+
+<div class="dashboard">
+
+<h1>Resume Analytics Dashboard</h1>
+
+<p>Your Resume has been analyzed successfully.</p>
+
+<!-- SCORE CARDS -->
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>ATS Score</h3>
+<h2>{{ ats_score }}%</h2>
+</div>
+
+<div class="analytics-card">
+<h3>AI Resume Rating</h3>
+<h2>{{ ai_resume_rating }}/10</h2>
+</div>
+
+<div class="analytics-card">
+<h3>Skill Match</h3>
+<h2>{{ skill_percentage }}%</h2>
+</div>
+
+<div class="analytics-card">
+<h3>AI Confidence</h3>
+<h2>{{ ai_confidence }}%</h2>
+</div>
+
+<div class="analytics-card">
+<h3>Interview Chance</h3>
+<h2>{{ ai_interview_probability }}%</h2>
+</div>
+
+</div>
+
+<br>
+
+<!-- SUMMARY -->
+
+<div class="card">
+
+<h3>🤖 AI Resume Summary</h3>
+
+<p>{{ ai_summary }}</p>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>✅ Resume Strengths</h3>
+
+<ul>
+
+{% for item in ai_strengths %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>❌ Resume Weaknesses</h3>
+
+<ul>
+
+{% for item in ai_weaknesses %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🎯 Matched Skills</h3>
+
+<ul>
+
+{% for skill in matched_skills %}
+
+<li>{{ skill }}</li>
+
+{% else %}
+
+<li>No matched skills found.</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>🚫 Missing Skills</h3>
+
+<ul>
+
+{% for skill in ai_missing_skills %}
+
+<li>{{ skill }}</li>
+
+{% else %}
+
+<li>No missing skills detected.</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>💼 Hiring Recommendation</h3>
+
+<h2>{{ ai_recommendation }}</h2>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>💡 Improvement Suggestions</h3>
+
+<ul>
+
+{% for item in suggestions %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>📊 Resume Analytics</h3>
+
+<canvas id="resumeChart"></canvas>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>📄 Resume Preview</h3>
+
+<pre>{{ resume_text }}</pre>
+
+</div>
+
+</div>
+
+<footer>
+
+ResumeIQ AI © 2026
+
+</footer>
+
+<script>
+
+const ctx=document.getElementById("resumeChart");
+
+new Chart(ctx,{
+
+type:"bar",
+
+data:{
+
+labels:["ATS","Skill Match","AI Confidence","Interview"],
+
+datasets:[{
+
+label:"Score",
+
+data:[
+
+{{ ats_score }},
+
+{{ skill_percentage }},
+
+{{ ai_confidence }},
+
+{{ ai_interview_probability }}
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+max:100
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

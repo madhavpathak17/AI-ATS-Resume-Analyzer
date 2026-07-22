@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ AI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+
+<header>
+
+    <div class="logo">
+
+        ResumeIQ <span>AI</span>
+
+    </div>
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#">Features</a>
+
+        <a href="#">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>
+
+            Analyze Your Resume Like An ATS
+
+        </h1>
+
+        <p>
+
+            Upload your resume, paste the job description and instantly receive:
+
+        </p>
+
+        <ul>
+
+            <li>✅ ATS Score</li>
+
+            <li>✅ Skill Match</li>
+
+            <li>✅ Missing Skills</li>
+
+            <li>✅ Resume Suggestions</li>
+
+        </ul>
+
+    </div>
+
+    <div class="upload-card">
+
+        <h2>
+
+            Resume Analyzer
+
+        </h2>
+
+        <form action="/analyze"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>
+
+                Resume (PDF)
+
+            </label>
+
+            <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf"
+                    required>
+
+            <label>
+
+                Job Description
+
+            </label>
+
+            <textarea
+                    name="job_description"
+                    placeholder="Paste Job Description..."
+                    required></textarea>
+
+            <button>
+
+                Analyze Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature">
+
+        <h3>ATS Score</h3>
+
+        <p>Professional ATS Matching Algorithm.</p>
+
+    </div>
+
+    <div class="feature">
+
+        <h3>Skill Analysis</h3>
+
+        <p>Compare Resume Skills with JD.</p>
+
+    </div>
+
+    <div class="feature">
+
+        <h3>AI Suggestions</h3>
+
+        <p>Improve your Resume instantly.</p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    © 2026 ResumeIQ AI
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
